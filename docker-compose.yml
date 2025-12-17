@@ -1,0 +1,11 @@
+services:
+  cordys-crm:
+    image: 1panel/cordys-crm
+    container_name: cordys-crm
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+    volumes:
+      - ./cordys-crm.properties:/opt/cordys/conf/cordys-crm.properties
+    # 注意：应用会从 /opt/cordys/conf/cordys-crm.properties 读取配置
